@@ -23,6 +23,8 @@ Optional:
                 - key (required)
         - import_assets_from_signed_url (optional, block):
             - filename (required)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -53,6 +55,9 @@ EOT
         filename = string
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 

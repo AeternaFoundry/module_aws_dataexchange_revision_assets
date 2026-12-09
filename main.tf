@@ -50,5 +50,12 @@ resource "aws_dataexchange_revision_assets" "dataexchange_revision_assets" {
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
